@@ -38,6 +38,7 @@ def init_db():
             c.executemany("INSERT INTO rates(country,cpm) VALUES(?,?)",
               [("US",5.0),("GB",4.0),("CA",3.5),("DE",3.0),("PK",0.5),("IN",0.4)])
 
+init_db()
 def current_user():
     if "uid" not in session: return None
     with db() as c: return c.execute("SELECT * FROM users WHERE id=?", (session["uid"],)).fetchone()
